@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maryam Siddique — Portfolio</title>
+  <meta name="description" content="Maryam Siddique — Frontend Developer | Projects, Resume & Contact" />
+  <meta name="author" content="Maryam Siddique" />
+
+  <style>
+    /* ====== Variables & Reset ====== */
+    :root{
+      --bg: #f6fbff;
+      --card: #ffffff;
+      --primary: #2b6ef6;
+      --primary-2: #5b9bff;
+      --muted: #6b7280;
+      --glass: rgba(43,110,246,0.08);
+      --radius: 14px;
+      --shadow: 0 8px 30px rgba(40,50,80,0.06);
+      --accent: #ffd166;
+      --max-width: 1100px;
+      --gap: 20px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI Mono", monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(800px 400px at 10% 10%, rgba(91,155,255,0.06), transparent 10%), var(--bg);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+
+    /* ====== Layout ====== */
+    .container{
+      max-width:var(--max-width);
+      margin:40px auto;
+      padding:28px;
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    /* ====== Sidebar / Nav ====== */
+    .sidebar{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:28px;
+      height:fit-content;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .avatar{
+      width:68px;height:68px;border-radius:12px;overflow:hidden;flex:0 0 68px;
+      box-shadow: 0 6px 18px rgba(43,110,246,0.12);
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .name{
+      font-weight:700;font-size:18px;
+    }
+    .role{color:var(--muted);font-size:13px;margin-top:4px}
+
+    .nav{
+      margin-top:18px;
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .nav a{
+      padding:10px 12px;border-radius:10px;color:var(--primary);font-weight:600;
+    }
+    .nav a:hover{background:var(--glass)}
+
+    .resume-btn{
+      display:inline-block;margin-top:14px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:white;font-weight:700;box-shadow:0 8px 18px rgba(43,110,246,0.18)
+    }
+
+    /* ====== Main Content ====== */
+    .main{
+      background:transparent;
+      display:flex;flex-direction:column;gap:18px;
+    }
+
+    .hero{
+      display:grid;grid-template-columns: 1fr 360px;gap:24px;align-items:center;
+      background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .hero h1{margin:0;font-size:28px}
+    .hero p{margin:10px 0 0;color:var(--muted);line-height:1.6}
+    .hero .cta{margin-top:16px;display:flex;gap:12px;align-items:center}
+    .btn{
+      padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700;
+      box-shadow:0 8px 20px rgba(16,24,40,0.04);
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--primary),var(--primary-2));color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,36,0.06);color:var(--primary)}
+
+    .hero-right{
+      display:flex;flex-direction:column;gap:12px;align-items:center;
+    }
+    .stat{
+      width:100%;background:linear-gradient(180deg,rgba(91,155,255,0.06),transparent);padding:12px;border-radius:12px;text-align:center;
+    }
+    .stat strong{display:block;font-size:18px}
+    .stat span{display:block;color:var(--muted);font-size:13px}
+
+    /* sections */
+    section.card{
+      background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .section-title h2{margin:0;font-size:18px}
+    .section-title p{margin:0;color:var(--muted);font-size:13px}
+
+    /* skills grid */
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .skill{
+      padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(15,23,36,0.03);
+      display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+    }
+    .skill .name{font-weight:700}
+    .skill .bar{width:100%;height:8px;background:#edf2ff;border-radius:99px;overflow:hidden}
+    .skill .fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+
+    /* projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .project{
+      position:relative;overflow:hidden;border-radius:12px;border:1px solid rgba(15,23,36,0.04);
+      background:linear-gradient(180deg,#fff,#fbfdff);cursor:pointer;transition:transform .18s ease,box-shadow .18s;
+    }
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(16,24,40,0.06)}
+    .project .img{height:160px;overflow:hidden}
+    .project .img img{width:100%;height:100%;object-fit:cover}
+    .project .body{padding:12px}
+    .project .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:#eef6ff;color:var(--primary);font-weight:700}
+
+    /* contact */
+    .contact-form{display:grid;gap:10px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    input[type="text"], input[type="email"], textarea{
+      padding:10px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);font-size:14px;resize:vertical;
+    }
+    textarea{min-height:110px}
+
+    /* footer */
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .container{grid-template-columns:1fr; padding:18px}
+      .hero{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:1fr}
+      .skills{grid-template-columns:repeat(2,1fr)}
+      .sidebar{position:relative;top:0}
+    }
+    @media (max-width:560px){
+      .skills{grid-template-columns:1fr}
+    }
+
+    /* ====== small animations ====== */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .fade-in{transition:opacity .6s ease;opacity:0}
+    .fade-in.show{opacity:1}
+
+    /* tiny utilities */
+    .row{display:flex;gap:12px;align-items:center}
+    .muted{color:var(--muted)}
+    .center{display:grid;place-items:center}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <!-- ====== Top navigation (mobile) ====== -->
+  <nav style="position:sticky;top:12px;z-index:40;background:transparent;padding:10px;max-width:var(--max-width);margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--primary),var(--primary-2));display:grid;place-items:center;color:white;font-weight:700">M</div>
+      <div style="font-weight:700">Maryam</div>
+    </div>
+    <div class="small muted">Portfolio • Frontend Developer</div>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- Sidebar -->
+    <aside class="sidebar reveal" data-reveal>
+      <div class="brand">
+        <div class="avatar">
+          <!-- Replace image URL with your photo -->
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b8a5f6c9d9ba6d2f1cd5f4a8f7f3a3e" alt="Maryam Siddique">
+        </div>
+        <div>
+          <div class="name">Maryam Siddique</div>
+          <div class="role">Frontend Developer • UI Enthusiast</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="resume-btn" href="#" id="downloadResume">Download Resume</a>
+
+      <div style="margin-top:14px;font-size:13px;color:var(--muted)">
+        <div><strong>Location:</strong> Lahore, Pakistan</div>
+        <div style="margin-top:8px"><strong>Email:</strong> <a href="mailto:your.email@example.com" class="small">your.email@example.com</a></div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <section class="main">
+
+      <!-- Hero -->
+      <header class="hero reveal" data-reveal>
+        <div>
+          <h1>Hi, I’m Maryam — a Frontend Developer building beautiful interfaces.</h1>
+          <p>I create responsive, accessible, and delightful web experiences. I love turning designs into fast, maintainable code and learning new tools every day.</p>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="#projects">See Projects</a>
+            <a class="btn btn-ghost" href="#contact">Hire Me</a>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px">
+            <div style="padding:8px 12px;border-radius:10px;background:var(--glass);font-weight:700">React</div>
+            <div style="padding:8px 12px;border-radius:10px;background:var(--glass);font-weight:700">HTML/CSS</div>
+            <div style="padding:8px 12px;border-radius:10px;background:var(--glass);font-weight:700">Tailwind</div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="stat">
+            <strong>5+</strong>
+            <span>Projects Delivered</span>
+          </div>
+          <div class="stat">
+            <strong>2+ years</strong>
+            <span>Experience</span>
+          </div>
+          <div class="stat">
+            <strong>Available</strong>
+            <span>Freelance & Remote</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- About -->
+      <section id="about" class="card reveal" data-reveal>
+        <div class="section-title">
+          <h2>About Me</h2>
+          <p class="small muted">Who I am & what I build</p>
+        </div>
+        <div class="small muted" style="line-height:1.7">
+          I’m a frontend developer specializing in building modern, responsive user interfaces with a focus on accessibility and performance. I enjoy collaborating with designers and teams to bring pixel-perfect products to life. When I’m not coding I love photography and learning UI/UX design patterns.
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="card reveal" data-reveal>
+        <div class="section-title">
+          <h2>Skills</h2>
+          <p class="small muted">Technologies & tools I use</p>
+        </div>
+
+        <div class="skills">
+          <div class="skill">
+            <div class="name">HTML & CSS</div>
+            <div class="small muted">Semantic markup & modern layouts</div>
+            <div class="bar"><div class="fill" style="width:95%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="name">JavaScript</div>
+            <div class="small muted">ES6+, DOM, fetch</div>
+            <div class="bar"><div class="fill" style="width:88%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="name">React</div>
+            <div class="small muted">Component-driven development</div>
+            <div class="bar"><div class="fill" style="width:82%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="name">Responsive Design</div>
+            <div class="small muted">Mobile-first & accessibility</div>
+            <div class="bar"><div class="fill" style="width:94%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="name">Tailwind / UI libs</div>
+            <div class="small muted">Rapid prototyping</div>
+            <div class="bar"><div class="fill" style="width:78%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="name">Version Control</div>
+            <div class="small muted">Git & GitHub workflows</div>
+            <div class="bar"><div class="fill" style="width:86%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="card reveal" data-reveal>
+        <div class="section-title">
+          <h2>Projects</h2>
+          <p class="small muted">A selection of my recent work</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project" data-project='{"title":"Portfolio Template","desc":"Single file responsive portfolio with animations","img":"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop"}'>
+            <div class="img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="Portfolio project"></div>
+            <div class="body">
+              <strong>Portfolio Template</strong>
+              <div class="small muted">HTML • CSS • JS</div>
+              <div class="tags" style="margin-top:8px"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Animations</span></div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project" data-project='{"title":"Task Manager UI","desc":"Responsive SPA UI prototype","img":"https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"}'>
+            <div class="img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Task manager"></div>
+            <div class="body">
+              <strong>Task Manager UI</strong>
+              <div class="small muted">React • Tailwind</div>
+              <div class="tags" style="margin-top:8px"><span class="tag">React</span><span class="tag">UI</span></div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project" data-project='{"title":"Image Gallery","desc":"Accessible gallery with lightbox & filters","img":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop"}'>
+            <div class="img"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Gallery project"></div>
+            <div class="body">
+              <strong>Image Gallery</strong>
+              <div class="small muted">JS • Accessibility</div>
+              <div class="tags" style="margin-top:8px"><span class="tag">JS</span><span class="tag">Lightbox</span></div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project" data-project='{"title":"E-commerce UI","desc":"Modern product listing and filters","img":"https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop"}'>
+            <div class="img"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop" alt="E-commerce"></div>
+            <div class="body">
+              <strong>E-commerce UI</strong>
+              <div class="small muted">Vue • UI Patterns</div>
+              <div class="tags" style="margin-top:8px"><span class="tag">UI</span><span class="tag">Filters</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="card reveal" data-reveal>
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p class="small muted">Let's build something great together</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:16px">
+          <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+            <div class="field">
+              <label class="small">Your Name</label>
+              <input id="cname" type="text" required placeholder="e.g. Aisha" />
+            </div>
+            <div class="field">
+              <label class="small">Email</label>
+              <input id="cemail" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label class="small">Message</label>
+              <textarea id="cmessage" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <div class="small muted">or email me at <a href="mailto:your.email@example.com" class="small">your.email@example.com</a></div>
+            </div>
+          </form>
+
+          <aside style="background:linear-gradient(180deg,#fff,#fbfdff);padding:16px;border-radius:12px;box-shadow:var(--shadow);height:fit-content">
+            <div style="font-weight:700">Contact Info</div>
+            <div class="small muted" style="margin-top:8px">Phone: +92 300 0000000</div>
+            <div class="small muted" style="margin-top:6px">Location: Lahore, Pakistan</div>
+            <div style="margin-top:12px">
+              <div style="font-weight:700">Availability</div>
+              <div class="small muted" style="margin-top:6px">Open for freelance & remote work</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="card small muted center">
+        © <span id="year"></span> Maryam Siddique • Built with ❤️ • <span class="small">Made by Bestoo</span>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- Modal for project quick view -->
+  <div id="modal" style="position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,0.6);z-index:80;padding:20px">
+    <div style="max-width:980px;width:100%;background:white;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(2,6,23,0.6);">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid rgba(15,23,36,0.04)">
+        <strong id="modalTitle">Project</strong>
+        <button id="closeModal" style="border:0;background:transparent;padding:8px;cursor:pointer;font-size:20px">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:12px;align-items:start;padding:14px">
+        <div id="modalImg" style="border-radius:8px;overflow:hidden"></div>
+        <div>
+          <p id="modalDesc" class="small muted"></p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a id="modalDemo" class="btn btn-primary" href="#" target="_blank">Open Demo</a>
+            <a id="modalCode" class="btn btn-ghost" href="#" target="_blank">Source</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ====== small helpers ======
+  const q = s => document.querySelector(s);
+  const qa = s => Array.from(document.querySelectorAll(s));
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ====== smooth scroll for internal links ======
+  qa('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      const target = a.getAttribute('href');
+      if(target && target.startsWith('#')){
+        e.preventDefault();
+        const el = document.querySelector(target);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  // ====== reveal on scroll (IntersectionObserver) ======
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12});
+  qa('[data-reveal]').forEach(el => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+
+  // ====== Projects modal quick-view ======
+  qa('.project').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const data = JSON.parse(card.getAttribute('data-project') || '{}');
+      q('#modalTitle').textContent = data.title || 'Project';
+      q('#modalDesc').textContent = data.desc || '';
+      q('#modalImg').innerHTML = data.img ? '<img src="'+data.img+'" style="width:100%;height:220px;object-fit:cover;border-radius:8px" />' : '';
+      q('#modalDemo').href = data.demo || '#';
+      q('#modalCode').href = data.code || '#';
+      q('#modal').style.display = 'grid';
+    });
+  });
+  q('#closeModal').addEventListener('click', ()=> q('#modal').style.display = 'none');
+  q('#modal').addEventListener('click', (e)=> { if(e.target === q('#modal')) q('#modal').style.display='none' });
+
+  // ====== Contact handler (mailto fallback) ======
+  function handleContact(ev){
+    ev.preventDefault();
+    const name = q('#cname').value.trim();
+    const email = q('#cemail').value.trim();
+    const msg = q('#cmessage').value.trim();
+    if(!name || !email || !msg) { alert('Please complete the form.'); return; }
+
+    // Open mail client as fallback (since no backend)
+    const subject = encodeURIComponent('Portfolio contact from ' + name);
+    const body = encodeURIComponent('Name: '+name+'%0AEmail: '+email+'%0A%0A'+msg);
+    window.location.href = `mailto:your.email@example.com?subject=${subject}&body=${body}`;
+  }
+
+  // ====== Resume download (replace link with actual resume path) ======
+  q('#downloadResume').addEventListener('click', (e)=>{
+    e.preventDefault();
+    // If you have a resume file in same folder named resume.pdf, you can link it:
+    // window.location.href = 'resume.pdf';
+    // For now we will create a small resume on the fly as a text file (demo).
+    const resumeContent = `Maryam Siddique\nFrontend Developer\n\nExperience:\n- Frontend Developer ...\n\nSkills:\nHTML, CSS, JavaScript, React\n\nContact: your.email@example.com`;
+    const blob = new Blob([resumeContent], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Maryam-Siddique-Resume.txt'; document.body.appendChild(a); a.click();
+    URL.revokeObjectURL(url); a.remove();
+  });
+
+  // ====== tiny accessibility improvements ======
+  qa('a, button').forEach(el=> el.setAttribute('tabindex','0'));
+
+  // ====== replace placeholders quickly (optional) ======
+  // You can add code here to load projects dynamically or fetch a JSON file.
+
+  // ====== friendly note for Bestoo ======
+  console.log('Bestoo portfolio loaded — customize images/text and deploy to GitHub Pages / Netlify!');
+</script>
+
+</body>
+</html>
